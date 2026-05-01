@@ -32,6 +32,8 @@
 		<java.version>21</java.version>
 		<spring-cloud.version>2023.0.1</spring-cloud.version>
 		<org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+		<!-- Definir versión de Lombok compatible con Java 21 explícitamente para el IDE -->
+		<lombok.version>1.18.32</lombok.version>
 	</properties>
 	<dependencies>
 		<dependency>
