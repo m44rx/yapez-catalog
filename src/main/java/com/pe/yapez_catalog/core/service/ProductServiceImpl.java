@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.pe.yapez_catalog.core.mapper.ProductMapper;
@@ -57,6 +59,12 @@ public class ProductServiceImpl implements ProductService {
         }
 
         return Arrays.stream(numeros).boxed().collect(Collectors.toList());
+    }
+
+    @Override
+    public Page<ProductDto> getPaginatedProducts(Pageable pageable) {
+        return productRepository.findAll(pageable)
+                .map(productMapper::toProductDto);
     }
 
 }

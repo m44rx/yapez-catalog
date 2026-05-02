@@ -2,6 +2,8 @@ package com.pe.yapez_catalog.aplication.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -38,10 +40,10 @@ public class ProductController {
         return ResponseEntity.ok(product);
     }
 
-    @GetMapping
-    public ResponseEntity<List<ProductDto>> getAllProducts() {
+    @GetMapping("/all")
+    public ResponseEntity<Page<ProductDto>> getAllProducts(Pageable pageable) {
         log.info("Request received to fetch all products");
-        return ResponseEntity.ok(productService.getAllProducts());
+        return ResponseEntity.ok(productService.getPaginatedProducts(pageable));
     }
 
 }
