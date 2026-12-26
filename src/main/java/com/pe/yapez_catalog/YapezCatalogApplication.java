@@ -5,8 +5,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @EnableFeignClients
-@SpringBootApplication
-public class YapezCatalogApplication {
+@SpringBootApplication(proxyBeanMethods = false)
+public final class YapezCatalogApplication {
+
+	private YapezCatalogApplication() {
+	}
 
 	public static void main(String[] args) {
 		SpringApplication.run(YapezCatalogApplication.class, args);

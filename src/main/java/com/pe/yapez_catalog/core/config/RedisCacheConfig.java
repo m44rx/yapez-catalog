@@ -16,7 +16,9 @@ public class RedisCacheConfig {
 
     @Value("${spring.cache.redis.time-to-live}")
     private long redisMaxTimeToLive;
-    
+
+    public RedisCacheConfig() {
+    }
 
     @Bean
     public RedisCacheManager cacheManager(RedisConnectionFactory connectionFactory) {
